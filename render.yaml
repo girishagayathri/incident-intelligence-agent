@@ -1,0 +1,21 @@
+# Render Blueprint — One-Click Single-URL Deploy for SmartOps AI
+# Serves both the built React dashboard and FastAPI backend + WebSockets on one HTTPS URL.
+services:
+  - type: web
+    name: smartops-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: SMARTOPS_DB_PATH
+        value: /tmp/smartops.db
+      - key: FRONTEND_DIST_DIR
+        value: /app/static
+      # Optional: Add your Gemini API key in the Render dashboard for AI narrative enrichment.
+      # SmartOps AI works 100% deterministically without it.
+      - key: GEMINI_API_KEY
+        sync: false

@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+*.env.local
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+.vite/
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+backend/.venv/
+backend/smartops.db
+*.sqlite3
+.pytest_cache/
+
+# OS / IDE / Temp
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.vscode/
+.idea/
